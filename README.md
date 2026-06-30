@@ -1,6 +1,6 @@
 # Keyboard Layout Mapper
 
-تبدیل متن بین دو چیدمان کیبورد (مثلاً فارسی↔انگلیسی) — **لینوکس** (XKB) و **ویندوز** (Win32 API).
+تبدیل متن بین دو چیدمان کیبورد — **لینوکس** (XKB)، **ویندوز** (Win32 API) و **macOS** (Carbon).
 
 ---
 
@@ -93,6 +93,59 @@ Remove-Item -Recurse -Force "$env:LOCALAPPDATA\kbm-clip"
 
 ---
 
+## macOS
+
+### وابستگی‌ها
+
+- **Python 3** (نصب‌شده)
+- **macOS 10.10+**
+- نیازی به نصب کتابخانه اضافی نیست (از Carbon و CoreFoundation داخلی استفاده می‌کند)
+
+### نصب
+
+```bash
+chmod +x install_mac.sh
+./install_mac.sh
+```
+
+نصاب:
+- فایل‌ها را در `~/Library/Application Support/kbm-clip/` کپی می‌کند
+- симлинк در `~/bin/` می‌زند (`kbm-clip`)
+- پنجره تنظیمات شورتکات کیبورد را باز می‌کند
+
+### استفاده
+
+```bash
+# تبدیل مستقیم
+kbm-clip "sghl"
+# → سلام
+
+# جایگذاری در-place از کلیپ‌بورد
+# متن را کپی کنید، سپس:
+python3 ~/Library/Application\ Support/kbm-clip/kbm-clip_mac.sh
+
+# انتخاب دستی layout
+python3 ~/Library/Application\ Support/kbm-clip/keyboard_mapper_mac.py --from com.apple.keylayout.US --to com.apple.keylayout.Arabic "sghl"
+
+# لیست layoutها
+python3 ~/Library/Application\ Support/kbm-clip/keyboard_mapper_mac.py -l
+```
+
+### تنظیم شورتکات (macOS)
+
+```
+System Preferences → Keyboard → Shortcuts → Services → kbm-clip
+```
+یک شورتکات مثل **^⇧T** (Ctrl+Shift+T) اختصاص دهید.
+
+### یونینستال (macOS)
+
+```bash
+rm -rf "$HOME/Library/Application Support/kbm-clip" "$HOME/bin/kbm-clip" "$HOME/bin/kbm-clip.sh"
+```
+
+---
+
 ## ساختار پروژه
 
 ### لینوکس
@@ -100,7 +153,7 @@ Remove-Item -Recurse -Force "$env:LOCALAPPDATA\kbm-clip"
 | فایل | توضیح |
 |------|-------|
 | `keyboard_mapper.py` | هسته: بارگیری mapping از XKB و تبدیل متن |
-| `kbm-clip.sh` | wrapper: خواندن Selection، تبدیل، کپی به کلیپ‌بورد |
+| `kbm-clip.sh` | wrapper کلیپ‌بورد |
 | `install.sh` | نصاب لینوکس |
 
 ### ویندوز
@@ -108,21 +161,35 @@ Remove-Item -Recurse -Force "$env:LOCALAPPDATA\kbm-clip"
 | فایل | توضیح |
 |------|-------|
 | `keyboard_mapper_win.py` | هسته: بارگیری mapping از Win32 API |
-| `kbm-clip.ps1` | wrapper کلیپ‌بورد ویندوز |
+| `kbm-clip.ps1` | wrapper کلیپ‌بورد |
 | `install.ps1` | نصاب ویندوز |
+
+### macOS
+
+| فایل | توضیح |
+|------|-------|
+| `keyboard_mapper_mac.py` | هسته: بارگیری mapping از Carbon API |
+| `kbm-clip_mac.sh` | wrapper کلیپ‌بورد با AppleScript |
+| `install_mac.sh` | نصاب macOS |
 
 ---
 
 ## عملکرد
 
-### لینوکس (`keyboard_mapper.py`)
-1. با `xkbcomp` فایل keymap دو layout را در `/tmp` می‌سازد
-2. keycode → keysym (سطح ۱) را از هر دو استخراج می‌کند
-3. keysym هم‌ارز را در دو layout جفت می‌کند
-4. هر کاراکتر ورودی را مستقل تبدیل می‌کند (متن مختلط پشتیبانی می‌شود)
+### هسته مشترک
+هر سه نسخه یک logic یکسان دارند:
+1. برای هر virtual key / keycode، کاراکتر معادل را در دو layout متفاوت می‌گیرد
+2. mapping دوطرفه می‌سازد
+3. تبدیل کاراکتر به کاراکتر (متن مختلط پشتیبانی می‌شود)
 
-### ویندوز (`keyboard_mapper_win.py`)
-1. با `LoadKeyboardLayout` دو layout را بارگیری می‌کند
-2. برای هر virtual key (0x08–0xFF) با `ToUnicodeEx` کاراکتر معادل را می‌گیرد
-3. mapping دوطرفه می‌سازد
-4. تبدیل کاراکتر به کاراکتر (متن مختلط پشتیبانی می‌شود)
+### لینوکس
+- از `xkbcomp` برای کامپایل keymap دو layout استفاده می‌کند
+- keycode → keysym را از خروجی XKB پارس می‌کند
+
+### ویندوز
+- از `LoadKeyboardLayout` + `ToUnicodeEx` (Win32 API) استفاده می‌کند
+- از طریق `ctypes` بدون نیاز به کتابخانه اضافی
+
+### macOS
+- از `TISCopyInputSourceList` + `UCKeyTranslate` (Carbon API) استفاده می‌کند
+- از طریق `ctypes` بدون نیاز به کتابخانه اضافی
