@@ -5,4 +5,4 @@
 kbm-clip "sghl"
 ```
 
-وابستگی: Python 3.
+Dependencies: Python 3.

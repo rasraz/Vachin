@@ -6,4 +6,4 @@ kbm-clip "sghl"
 # → سلام
 ```
 
-وابستگی: `xkbcomp`, `xclip`, `gsettings` (اختیاری).
+Dependencies: `xkbcomp`, `xclip`, `gsettings` (optional).

@@ -1,20 +1,20 @@
 # Keyboard Layout Mapper
 
-تبدیل متن بین دو چیدمان کیبورد — **لینوکس** (XKB)، **ویندوز** (Win32 API) و **macOS** (Carbon).
+Convert text between keyboard layouts across **Linux** (XKB), **Windows** (Win32 API), and **macOS** (Carbon).
 
-## شورتکات پیش‌فرض: `Ctrl + Shift + T`
+## Default Shortcut: `Ctrl + Shift + T`
 
-متن را انتخاب کنید و `Ctrl+Shift+T` بزنید → متن تبدیل‌شده جایگزین می‌شود.
+Select text and press `Ctrl+Shift+T` → converted text replaces your selection.
 
-| پلتفرم | تنظیم شورتکات |
-|--------|---------------|
-| **لینوکس** | `gsettings` (GNOME) — خودکار |
-| **ویندوز** | `WScript.Shell` → Desktop shortcut — خودکار |
-| **macOS** | Automator Service → `defaults` — خودکار |
+| Platform | Shortcut Setup |
+|----------|----------------|
+| **Linux** | `gsettings` (GNOME) — automatic |
+| **Windows** | `WScript.Shell` → Desktop shortcut — automatic |
+| **macOS** | Automator Service → `defaults` — automatic |
 
 ---
 
-## ساختار پروژه
+## Project Structure
 
 ```
 keyboard-mapper/
@@ -35,15 +35,15 @@ keyboard-mapper/
 
 ---
 
-## نصب
+## Installation
 
-### لینوکس
+### Linux
 
 ```bash
 cd linux && bash install.sh
 ```
 
-### ویندوز
+### Windows
 
 ```powershell
 cd windows && .\install.ps1
@@ -57,68 +57,68 @@ cd mac && chmod +x install_mac.sh && ./install_mac.sh
 
 ---
 
-## نحوه استفاده
+## Usage
 
-### روش ۱ — شورتکات (سریع)
+### Method 1 — Shortcut (fastest)
 
-1. متنی را که با کیبورد اشتباه تایپ شده **انتخاب** (Select) کنید
-2. **Ctrl+Shift+T** بزنید
-3. متن تبدیل‌شده جایگزین می‌شود
+1. **Select** text typed with the wrong keyboard layout
+2. Press **Ctrl+Shift+T**
+3. Converted text replaces the selection
 
 ```
-مثال: "sghl" را انتخاب کنید → Ctrl+Shift+T → "سلام"
+Example: select "sghl" → press Ctrl+Shift+T → "سلام"
 ```
 
-### روش ۲ — خط فرمان
+### Method 2 — Command line
 
 ```bash
-# تبدیل مستقیم
+# Direct conversion
 kbm-clip "sghl"           # → سلام
 python3 linux/keyboard_mapper.py "sghl"
 
-# انتخاب دستی layout
+# Specify layouts manually
 python3 linux/keyboard_mapper.py --from ir --to us "سلام"
 
-# لیست layoutهای نصب‌شده
+# List installed layouts
 python3 linux/keyboard_mapper.py -l
 ```
 
-### روش ۳ — جایگذاری از کلیپ‌بورد (در صورت عدم کارکرد شورتکات)
+### Method 3 — Clipboard fallback
 
 ```
-متن را Copy کنید → اسکریپت را اجرا کنید → Ctrl+V بزنید
+Copy text → run script → Ctrl+V to paste
 ```
 
 ---
 
-## وابستگی‌ها
+## Dependencies
 
-| پلتفرم | نیازمندی | توضیح |
-|--------|----------|-------|
-| **لینوکس** | `xkbcomp`, `xclip` | ابزار XKB و کلیپ‌بورد |
-| **ویندوز** | Python 3 | بدون کتابخانه اضافی (ctypes) |
-| **macOS**  | Python 3 | بدون کتابخانه اضافی (ctypes) |
+| Platform | Requirements | Notes |
+|----------|-------------|-------|
+| **Linux** | `xkbcomp`, `xclip` | XKB & clipboard tools |
+| **Windows** | Python 3 | No extra libraries (ctypes) |
+| **macOS**  | Python 3 | No extra libraries (ctypes) |
 
 ---
 
-## عملکرد
+## How It Works
 
-هر سه نسخه یک logic مشترک دارند:
+All three backends share the same logic:
 
-1. برای هر virtual key / keycode، کاراکتر معادل را در **دو layout** متفاوت می‌گیرد
-2. **mapping دوطرفه** می‌سازد
-3. **تبدیل کاراکتر به کاراکتر** — متن مختلط (چند زبانه) پشتیبانی می‌شود
+1. For each virtual key / keycode, get the equivalent character in **two different layouts**
+2. Build a **bidirectional mapping**
+3. **Character-by-character conversion** — mixed-language text is supported
 
 ```
-ورودی: "sghl سلام Hello چطوری"
-خروجی: "سلام sghl Hثممخ ]x,vd"
+Input:  "sghl سلام Hello چطوری"
+Output: "سلام sghl Hثممخ ]x,vd"
 ```
 
-### لینوکس
-با `xkbcomp` keymap دو layout را کامپایل می‌کند، keycode → keysym را از خروجی XKB پارس می‌کند.
+### Linux
+Compiles keymaps for both layouts with `xkbcomp`, parses keycode → keysym from XKB output.
 
-### ویندوز
-با `LoadKeyboardLayout` + `ToUnicodeEx` (Win32 API) از طریق `ctypes`.
+### Windows
+Uses `LoadKeyboardLayout` + `ToUnicodeEx` (Win32 API) via `ctypes`.
 
 ### macOS
-با `TISCopyInputSourceList` + `UCKeyTranslate` (Carbon API) از طریق `ctypes`.
+Uses `TISCopyInputSourceList` + `UCKeyTranslate` (Carbon API) via `ctypes`.
