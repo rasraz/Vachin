@@ -4,7 +4,7 @@ set -e
 INSTALL_DIR="${1:-$HOME/.local/bin}"
 SHARE_DIR="$HOME/.local/share/kbm-clip"
 DESKTOP_DIR="$HOME/.local/share/applications"
-SHORTCUT="<Ctrl><Shift>t"
+CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/kbm-clip"
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
@@ -35,36 +35,19 @@ Terminal=false
 NoDisplay=true
 EOF
 
-# ---- set keyboard shortcut ----
-if command -v gsettings &>/dev/null; then
-    SCHEMA="org.gnome.settings-daemon.plugins.media-keys"
-    BINDING_PATH="/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/kbm-clip/"
+# ---- copy config tool ----
+cp "$SCRIPT_DIR/../kbm_config.py" "$SHARE_DIR/"
+chmod +x "$SHARE_DIR/kbm_config.py"
 
-    existing=$(gsettings get "$SCHEMA" custom-keybindings 2>/dev/null || echo "@as []")
-    if echo "$existing" | grep -qF "$BINDING_PATH"; then
-        echo "Shortcut already registered, updating..."
-    else
-        if [ "$existing" = "@as []" ]; then
-            new_list="['$BINDING_PATH']"
-        else
-            new_list=$(echo "$existing" | sed "s|]|, '$BINDING_PATH']|")
-        fi
-        gsettings set "$SCHEMA" custom-keybindings "$new_list"
-    fi
-
-    gsettings set "$SCHEMA.custom-keybinding:$BINDING_PATH" name "Keyboard Mapper"
-    gsettings set "$SCHEMA.custom-keybinding:$BINDING_PATH" command "$SHARE_DIR/kbm-clip.sh"
-    gsettings set "$SCHEMA.custom-keybinding:$BINDING_PATH" binding "$SHORTCUT"
-    echo "Keyboard shortcut set: Ctrl+Shift+T"
-else
-    echo "gsettings not found — set shortcut manually:"
-    echo "  Settings → Keyboard → Shortcuts → Custom → Add"
+# ---- set keyboard shortcut via config tool ----
+python3 "$SHARE_DIR/kbm_config.py" shortcut on 2>/dev/null || {
+    echo "Could not set shortcut automatically."
+    echo "  Settings -> Keyboard -> Shortcuts -> Custom -> Add"
     echo "  Command: $SHARE_DIR/kbm-clip.sh"
-    echo "  Shortcut: Ctrl+Shift+T"
-fi
+}
 
 echo ""
 echo "Done."
 echo ""
+echo "Manage config: python3 $SHARE_DIR/kbm_config.py help"
 echo "To uninstall: rm -rf $SHARE_DIR $INSTALL_DIR/kbm-clip $INSTALL_DIR/kbm-clip.sh $DESKTOP_DIR/kbm-clip.desktop"
-echo "To remove shortcut: gsettings reset-recursively $SCHEMA.custom-keybinding:$BINDING_PATH"

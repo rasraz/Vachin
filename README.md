@@ -18,15 +18,16 @@ Select text and press `Ctrl+Shift+T` → converted text replaces your selection.
 
 ```
 keyboard-mapper/
-├── linux/          ← XKB-based (xkbcomp)
+├── kbm_config.py        ← cross-platform config CLI
+├── linux/
 │   ├── keyboard_mapper.py
 │   ├── kbm-clip.sh
 │   └── install.sh
-├── windows/        ← Win32 API (ctypes)
+├── windows/
 │   ├── keyboard_mapper_win.py
 │   ├── kbm-clip.ps1
 │   └── install.ps1
-├── mac/            ← Carbon API (ctypes)
+├── mac/
 │   ├── keyboard_mapper_mac.py
 │   ├── kbm-clip_mac.sh
 │   └── install_mac.sh
@@ -54,6 +55,34 @@ cd windows && .\install.ps1
 ```bash
 cd mac && chmod +x install_mac.sh && ./install_mac.sh
 ```
+
+---
+
+## Configuration
+
+```bash
+# show current config
+python3 kbm_config.py show
+
+# change default shortcut
+python3 kbm_config.py set shortcut "<Ctrl><Alt>k"
+
+# set default layouts
+python3 kbm_config.py set layout_a us
+python3 kbm_config.py set layout_b ir
+
+# register/unregister the shortcut with the OS
+python3 kbm_config.py shortcut on
+python3 kbm_config.py shortcut off
+```
+
+Config file location (auto-detected per OS):
+
+| Platform | Path |
+|----------|------|
+| Linux | `~/.config/kbm-clip/config.json` |
+| Windows | `%APPDATA%\kbm-clip\config.json` |
+| macOS | `~/Library/Application Support/kbm-clip/config.json` |
 
 ---
 

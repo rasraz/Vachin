@@ -4,6 +4,7 @@
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 MAPPER="$SCRIPT_DIR/keyboard_mapper.py"
+CONFIG="$SCRIPT_DIR/kbm_config.py"
 
 read_selection() {
     if [ -n "$WAYLAND_DISPLAY" ] && command -v wl-paste &>/dev/null; then
@@ -28,7 +29,16 @@ if [ -z "$TEXT" ]; then
     exit 1
 fi
 
-RESULT=$(python3 "$MAPPER" "$TEXT" 2>/dev/null)
+# read optional layout settings from config
+ARGS=""
+if [ -f "$CONFIG" ]; then
+    A=$(python3 "$CONFIG" get layout_a 2>/dev/null)
+    B=$(python3 "$CONFIG" get layout_b 2>/dev/null)
+    [ -n "$A" ] && ARGS="$ARGS --from $A"
+    [ -n "$B" ] && ARGS="$ARGS --to $B"
+fi
+
+RESULT=$(python3 "$MAPPER" $ARGS "$TEXT" 2>/dev/null)
 
 if [ $? -ne 0 ] || [ -z "$RESULT" ]; then
     exit 1
