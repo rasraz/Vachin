@@ -1,15 +1,15 @@
 """
-kbm-config — Cross-platform configuration manager for Keyboard Layout Mapper.
+vachin-config — Cross-platform configuration manager for Vachin.
 
 Usage:
-  python kbm_config.py set shortcut Ctrl+Shift+T
-  python kbm_config.py set layout_a us
-  python kbm_config.py set layout_b ir
-  python kbm_config.py set auto_paste false
-  python kbm_config.py get layout_a
-  python kbm_config.py show
-  python kbm_config.py shortcut on     # register shortcut on current OS
-  python kbm_config.py shortcut off    # unregister shortcut
+  python vachin_config.py set shortcut Ctrl+Shift+T
+  python vachin_config.py set layout_a us
+  python vachin_config.py set layout_b ir
+  python vachin_config.py set auto_paste false
+  python vachin_config.py get layout_a
+  python vachin_config.py show
+  python vachin_config.py shortcut on     # register shortcut on current OS
+  python vachin_config.py shortcut off    # unregister shortcut
 """
 
 import json
@@ -32,15 +32,15 @@ DEFAULT_CONFIG = {
 def config_dir() -> str:
     system = platform.system()
     if system == "Windows":
-        return os.path.join(os.environ.get("APPDATA", ""), "kbm-clip")
+        return os.path.join(os.environ.get("APPDATA", ""), "vachin")
     elif system == "Darwin":
         return os.path.join(
-            os.environ.get("HOME", "~"), "Library", "Application Support", "kbm-clip"
+            os.environ.get("HOME", "~"), "Library", "Application Support", "vachin"
         )
     else:
         return os.path.join(
             os.environ.get("XDG_CONFIG_HOME", os.path.join(os.environ.get("HOME", "~"), ".config")),
-            "kbm-clip",
+            "vachin",
         )
 
 
@@ -137,16 +137,16 @@ def _shortcut_linux(sc: str, enable: bool) -> None:
         subprocess.run(
             ["gsettings", "reset-recursively",
              "org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:"
-             "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/kbm-clip/"],
+             "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/vachin/"],
             capture_output=True, timeout=10,
         )
         print("Shortcut removed")
         return
 
     schema = "org.gnome.settings-daemon.plugins.media-keys"
-    path = "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/kbm-clip/"
+    path = "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/vachin/"
     share_dir = os.path.join(
-        os.environ.get("HOME", "~"), ".local", "share", "kbm-clip"
+        os.environ.get("HOME", "~"), ".local", "share", "vachin"
     )
 
     existing = subprocess.run(
@@ -166,12 +166,12 @@ def _shortcut_linux(sc: str, enable: bool) -> None:
 
     subprocess.run(
         ["gsettings", "set", f"{schema}.custom-keybinding:{path}",
-         "name", "Keyboard Mapper"],
+         "name", "Vachin"],
         capture_output=True, timeout=5,
     )
     subprocess.run(
         ["gsettings", "set", f"{schema}.custom-keybinding:{path}",
-         "command", f"{share_dir}/kbm-clip.sh"],
+         "command", f"{share_dir}/vachin.sh"],
         capture_output=True, timeout=5,
     )
     subprocess.run(
@@ -184,7 +184,7 @@ def _shortcut_linux(sc: str, enable: bool) -> None:
 
 def _shortcut_windows(sc: str, enable: bool) -> None:
     shortcut_path = os.path.join(
-        os.environ.get("USERPROFILE", ""), "Desktop", "kbm-clip.lnk"
+        os.environ.get("USERPROFILE", ""), "Desktop", "vachin.lnk"
     )
 
     if not enable:
@@ -193,7 +193,7 @@ def _shortcut_windows(sc: str, enable: bool) -> None:
         print("Desktop shortcut removed")
         return
 
-    install_dir = os.path.join(os.environ.get("LOCALAPPDATA", ""), "kbm-clip")
+    install_dir = os.path.join(os.environ.get("LOCALAPPDATA", ""), "vachin")
     target = os.path.join(os.environ.get("SYSTEMROOT", "C:\\Windows"), "py.exe")
 
     if not os.path.exists(target):
@@ -207,7 +207,7 @@ def _shortcut_windows(sc: str, enable: bool) -> None:
     $ws = New-Object -ComObject WScript.Shell
     $s = $ws.CreateShortcut('{shortcut_path}')
     $s.TargetPath = '{target}'
-    $s.Arguments = '"{install_dir}\\keyboard_mapper_win.py"'
+    $s.Arguments = '"{install_dir}\\vachin_core_win.py"'
     $s.WorkingDirectory = '{install_dir}'
     $s.Description = 'Keyboard Layout Mapper'
     $s.HotKey = '{win_mod}+{key.upper()}'
@@ -234,7 +234,7 @@ def _shortcut_macos(sc: str, enable: bool) -> None:
 
     subprocess.run(
         ["defaults", "write", "pbs", "NSServicesStatus", "-dict-add",
-         "com.user.kbm-clip.service",
+         "com.user.vachin.service",
          "-dict",
          "keyEquivalent", key_equiv,
          "keyModifierFlags", "768"],
@@ -259,7 +259,7 @@ def cmd_get(cfg: dict, key: str) -> None:
 def main() -> None:
     import argparse
 
-    parser = argparse.ArgumentParser(description="kbm-config: manage Keyboard Mapper configuration")
+    parser = argparse.ArgumentParser(description="vachin-config: manage Vachin configuration")
     sub = parser.add_subparsers(dest="command")
 
     p_set = sub.add_parser("set", help="Set a config value")

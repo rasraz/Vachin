@@ -2,7 +2,7 @@
 
 ```powershell
 .\install.ps1
-kbm-clip "sghl"
+vachin "sghl"
 ```
 
 Dependencies: Python 3.

@@ -1,31 +1,31 @@
 #!/bin/bash
 set -e
 
-INSTALL_DIR="${1:-$HOME/Library/Application Support/kbm-clip}"
+INSTALL_DIR="${1:-$HOME/Library/Application Support/vachin}"
 SERVICES_DIR="$HOME/Library/Services"
 BIN_DIR="$HOME/bin"
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
-echo "Installing keyboard-mapper to: $INSTALL_DIR"
+echo "Installing Vachin to: $INSTALL_DIR"
 
 mkdir -p "$INSTALL_DIR" "$BIN_DIR"
 
-cp "$SCRIPT_DIR/keyboard_mapper_mac.py" "$INSTALL_DIR/"
-cp "$SCRIPT_DIR/kbm-clip_mac.sh" "$INSTALL_DIR/"
+cp "$SCRIPT_DIR/vachin_core_mac.py" "$INSTALL_DIR/"
+cp "$SCRIPT_DIR/vachin.sh" "$INSTALL_DIR/"
 
-chmod +x "$INSTALL_DIR/keyboard_mapper_mac.py"
-chmod +x "$INSTALL_DIR/kbm-clip_mac.sh"
+chmod +x "$INSTALL_DIR/vachin_core_mac.py"
+chmod +x "$INSTALL_DIR/vachin.sh"
 
-ln -sf "$INSTALL_DIR/kbm-clip_mac.sh" "$BIN_DIR/kbm-clip"
-ln -sf "$INSTALL_DIR/kbm-clip_mac.sh" "$BIN_DIR/kbm-clip.sh"
+ln -sf "$INSTALL_DIR/vachin.sh" "$BIN_DIR/vachin"
+ln -sf "$INSTALL_DIR/vachin.sh" "$BIN_DIR/vachin.sh"
 
 # copy config tool
-cp "$SCRIPT_DIR/../kbm_config.py" "$INSTALL_DIR/"
-chmod +x "$INSTALL_DIR/kbm_config.py"
+cp "$SCRIPT_DIR/../vachin_config.py" "$INSTALL_DIR/"
+chmod +x "$INSTALL_DIR/vachin_config.py"
 
 # set shortcut via config tool
-python3 "$INSTALL_DIR/kbm_config.py" shortcut on 2>/dev/null || {
+python3 "$INSTALL_DIR/vachin_config.py" shortcut on 2>/dev/null || {
     echo "Could not set shortcut automatically."
     echo "  System Preferences -> Keyboard -> Shortcuts -> Services"
 }
@@ -33,6 +33,6 @@ python3 "$INSTALL_DIR/kbm_config.py" shortcut on 2>/dev/null || {
 echo ""
 echo "Done."
 echo ""
-echo "Manage config: python3 $INSTALL_DIR/kbm_config.py help"
+echo "Manage config: python3 $INSTALL_DIR/vachin_config.py help"
 echo ""
-echo "To uninstall: rm -rf '$INSTALL_DIR' '$BIN_DIR/kbm-clip' '$BIN_DIR/kbm-clip.sh'"
+echo "To uninstall: rm -rf '$INSTALL_DIR' '$BIN_DIR/vachin' '$BIN_DIR/vachin.sh'"

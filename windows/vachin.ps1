@@ -1,9 +1,9 @@
-# Keyboard Mapper - Clipboard Tool (Windows)
+# Vachin - Clipboard Tool (Windows)
 # Reads clipboard, converts, copies result back
 
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Mapper = Join-Path $ScriptDir "keyboard_mapper_win.py"
-$Config = Join-Path $ScriptDir "kbm_config.py"
+$Mapper = Join-Path $ScriptDir "vachin_core_win.py"
+$Config = Join-Path $ScriptDir "vachin_config.py"
 
 Add-Type -AssemblyName System.Windows.Forms
 

@@ -1,15 +1,15 @@
 #!/bin/bash
-# Keyboard Mapper - Clipboard Tool (macOS)
+# Vachin - Clipboard Tool (macOS)
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-MAPPER="$SCRIPT_DIR/keyboard_mapper_mac.py"
-CONFIG="$SCRIPT_DIR/kbm_config.py"
+MAPPER="$SCRIPT_DIR/vachin_core_mac.py"
+CONFIG="$SCRIPT_DIR/vachin_config.py"
 
 ORIG=$(pbpaste)
 TEXT=$(pbpaste)
 
 if [ -z "$TEXT" ]; then
-    osascript -e 'display notification "No text selected/copied" with title "kbm-clip"'
+    osascript -e 'display notification "No text selected/copied" with title "vachin"'
     exit 1
 fi
 

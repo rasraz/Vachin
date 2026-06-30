@@ -1,10 +1,10 @@
 #!/bin/bash
-# Keyboard Mapper - Clipboard Tool
+# Vachin - Clipboard Tool
 # Reads selected/copied text, converts it, copies to clipboard
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-MAPPER="$SCRIPT_DIR/keyboard_mapper.py"
-CONFIG="$SCRIPT_DIR/kbm_config.py"
+MAPPER="$SCRIPT_DIR/vachin_core.py"
+CONFIG="$SCRIPT_DIR/vachin_config.py"
 
 read_selection() {
     if [ -n "$WAYLAND_DISPLAY" ] && command -v wl-paste &>/dev/null; then
@@ -25,7 +25,7 @@ set_clipboard() {
 TEXT=$(read_selection)
 
 if [ -z "$TEXT" ]; then
-    notify-send "kbm-clip" "No text selected/copied" 2>/dev/null || echo "No text selected/copied"
+    notify-send "vachin" "No text selected/copied" 2>/dev/null || echo "No text selected/copied"
     exit 1
 fi
 

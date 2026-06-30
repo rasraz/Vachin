@@ -17,19 +17,19 @@ Select text and press `Ctrl+Shift+T` → converted text replaces your selection.
 ## Project Structure
 
 ```
-keyboard-mapper/
-├── kbm_config.py        ← cross-platform config CLI
+vachin/
+├── vachin_config.py        ← cross-platform config CLI
 ├── linux/
-│   ├── keyboard_mapper.py
-│   ├── kbm-clip.sh
+│   ├── vachin_core.py
+│   ├── vachin.sh
 │   └── install.sh
 ├── windows/
-│   ├── keyboard_mapper_win.py
-│   ├── kbm-clip.ps1
+│   ├── vachin_core_win.py
+│   ├── vachin.ps1
 │   └── install.ps1
 ├── mac/
-│   ├── keyboard_mapper_mac.py
-│   ├── kbm-clip_mac.sh
+│   ├── vachin_core_mac.py
+│   ├── vachin.sh
 │   └── install_mac.sh
 └── README.md
 ```
@@ -62,27 +62,27 @@ cd mac && chmod +x install_mac.sh && ./install_mac.sh
 
 ```bash
 # show current config
-python3 kbm_config.py show
+python3 vachin_config.py show
 
 # change default shortcut
-python3 kbm_config.py set shortcut "<Ctrl><Alt>k"
+python3 vachin_config.py set shortcut "<Ctrl><Alt>k"
 
 # set default layouts
-python3 kbm_config.py set layout_a us
-python3 kbm_config.py set layout_b ir
+python3 vachin_config.py set layout_a us
+python3 vachin_config.py set layout_b ir
 
 # register/unregister the shortcut with the OS
-python3 kbm_config.py shortcut on
-python3 kbm_config.py shortcut off
+python3 vachin_config.py shortcut on
+python3 vachin_config.py shortcut off
 ```
 
 Config file location (auto-detected per OS):
 
 | Platform | Path |
 |----------|------|
-| Linux | `~/.config/kbm-clip/config.json` |
-| Windows | `%APPDATA%\kbm-clip\config.json` |
-| macOS | `~/Library/Application Support/kbm-clip/config.json` |
+| Linux | `~/.config/vachin/config.json` |
+| Windows | `%APPDATA%\vachin\config.json` |
+| macOS | `~/Library/Application Support/vachin/config.json` |
 
 ---
 
@@ -102,14 +102,14 @@ Example: select "sghl" → press Ctrl+Shift+T → "سلام"
 
 ```bash
 # Direct conversion
-kbm-clip "sghl"           # → سلام
-python3 linux/keyboard_mapper.py "sghl"
+vachin "sghl"           # → سلام
+python3 linux/vachin_core.py "sghl"
 
 # Specify layouts manually
-python3 linux/keyboard_mapper.py --from ir --to us "سلام"
+python3 linux/vachin.py --from ir --to us "سلام"
 
 # List installed layouts
-python3 linux/keyboard_mapper.py -l
+python3 linux/vachin.py -l
 ```
 
 ### Method 3 — Clipboard fallback

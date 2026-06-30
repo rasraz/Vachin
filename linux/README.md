@@ -2,7 +2,7 @@
 
 ```bash
 bash install.sh
-kbm-clip "sghl"
+vachin "sghl"
 # → سلام
 ```
 
