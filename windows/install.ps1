@@ -1,7 +1,6 @@
 # Keyboard Mapper - Windows Installer
 
 $InstallDir = "$env:LOCALAPPDATA\kbm-clip"
-$BinDir = "$env:LOCALAPPDATA\Microsoft\WindowsApps"
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 
 Write-Host "Installing keyboard-mapper to: $InstallDir"
@@ -25,13 +24,30 @@ if ($userPath -notlike "*$InstallDir*") {
     Write-Host "Added to PATH"
 }
 
+# Create Desktop shortcut with Ctrl+Shift+T hotkey
+$shortcutPath = "$env:USERPROFILE\Desktop\kbm-clip.lnk"
+try {
+    $WScript = New-Object -ComObject WScript.Shell
+    $Shortcut = $WScript.CreateShortcut($shortcutPath)
+    $Shortcut.TargetPath = "python.exe"
+    $Shortcut.Arguments = "`"$InstallDir\keyboard_mapper_win.py`""
+    $Shortcut.WorkingDirectory = "$InstallDir"
+    $Shortcut.Description = "Keyboard Layout Mapper"
+    $Shortcut.HotKey = "CTRL+SHIFT+T"
+    $Shortcut.Save()
+    Write-Host "Desktop shortcut created: Ctrl+Shift+T"
+} catch {
+    Write-Host "Could not create desktop shortcut (Admin rights may be needed)"
+    Write-Host "Manual: right-click shortcut -> Properties -> Shortcut key: Ctrl+Shift+T"
+}
+
 Write-Host ""
 Write-Host "Done."
 Write-Host ""
 Write-Host "Usage:"
 Write-Host "  kbm-clip ""text""     convert and print"
-Write-Host "  kbm-clip.ps1         convert clipboard text in-place"
+Write-Host "  Double-click desktop shortcut and press Ctrl+Shift+T"
 Write-Host ""
 Write-Host "To uninstall:"
 Write-Host "  Remove-Item -Recurse -Force '$InstallDir'"
-Write-Host "  Then remove '$InstallDir' from User PATH"
+Write-Host "  Remove-Item '$shortcutPath'"
