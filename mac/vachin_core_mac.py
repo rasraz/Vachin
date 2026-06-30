@@ -1,6 +1,12 @@
 """
-Keyboard Layout Mapper for macOS
-Converts text between keyboard layouts using CoreFoundation / Carbon APIs.
+Copyright (C) 2024  Vachin Contributors
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+Vachin for macOS — Convert text between keyboard layouts using Carbon APIs.
 """
 
 import ctypes

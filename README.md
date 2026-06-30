@@ -1,4 +1,4 @@
-# Keyboard Layout Mapper
+# Vachin (Keyboard Layout Mapper)
 
 Convert text between keyboard layouts across **Linux** (XKB), **Windows** (Win32 API), and **macOS** (Carbon).
 

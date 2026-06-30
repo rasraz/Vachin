@@ -1,7 +1,12 @@
 """
-Keyboard Layout Mapper
-Converts text between keyboard layouts (e.g., Persian -> English, English -> Persian)
-Uses XKB system tooling to work with any keyboard layout installed on the system.
+Copyright (C) 2024  Vachin Contributors
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+Vachin — Convert text between keyboard layouts using XKB system tooling.
 """
 
 import subprocess
